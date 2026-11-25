@@ -1,12 +1,13 @@
 # Scoped Support MCP
 
 [![Verify example](https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Expose a small support API through two read-only MCP tools, with tested tenant and data boundaries.**
 
 A support assistant needs ticket status without receiving customer email or another organization's records. This example makes the allowed operations explicit and demonstrates successful reads, denied reads and upstream failures.
 
-Personal synthetic project built with AI assistance. No customer data, model, paid API or external service is used at runtime.
+Uses synthetic local fixtures with no external accounts, paid APIs, or real customer data at runtime.
 
 ## Run it
 
@@ -55,6 +56,6 @@ The operator selects `DEMO_TENANT=alpha` or `beta`. This is demo configuration, 
 
 The SDK client and server are pinned to version 2.3.0. Tests exercise negotiated protocol revisions 2025-11-25 and 2026-07-28; compatibility with other hosts remains unverified. GitHub Actions runs these checks on Windows and Ubuntu; the badge above links to current results.
 
-This public portfolio example is not open-source licensed. See [LICENSE](LICENSE) and [provenance](PROVENANCE.md) for reuse and authorship information.
+MIT licensed. See [LICENSE](LICENSE) and [PROVENANCE.md](PROVENANCE.md) for scope and dependency notices.
 
 Download the versioned source from [Releases](https://github.com/JhinxDev/scoped-support-mcp/releases). For a short presentation outline, see the [walkthrough](docs/walkthrough.md).

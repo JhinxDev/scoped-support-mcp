@@ -1,9 +1,7 @@
-# Provenance and licence status
+# Provenance and scope
 
-The code, fictional support records and documentation were created for a personal portfolio exercise with AI assistance. Automated implementation and validation do not establish prior client experience or independent manual authorship. The owner should review and understand the project before representing it professionally.
+This repository is an engineering sample demonstrating a read-only Model Context Protocol (MCP) server with tenant isolation, schema validation, and explicit upstream failure boundaries.
 
-No private infrastructure paths, customer exports, real credentials or third-party media are included. The hostile note is an intentionally constructed test fixture using example.invalid.
-
-The original project is publicly viewable as a portfolio example and remains UNLICENSED. See LICENSE. Third-party dependencies retain their respective licences. The npm private flag prevents accidental npm publication, not GitHub publication.
-
-Third-party packages retain their own licences. The package lock records resolved versions, integrity and licence metadata. MCP client/server 2.3.0 and Zod 4.6.5 are pinned directly; review the full dependency tree before distribution. Dependencies are installed locally and excluded from source archives. GitHub Actions references are third-party software and not bundled.
+- All ticket records and upstream API responses are synthetic local fixtures (`example.invalid`) with no customer exports, live credentials, or external services.
+- Original source code and documentation are published under the [MIT License](LICENSE).
+- Third-party dependencies (`@modelcontextprotocol/client`, `@modelcontextprotocol/server`, and `zod`) retain their respective upstream licenses as recorded in `package-lock.json`.

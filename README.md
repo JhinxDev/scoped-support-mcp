@@ -1,13 +1,30 @@
-# Scoped Support MCP
+<p align="center">
+  <img src="docs/assets/logo.svg" width="88" height="88" alt="Scoped Support MCP" />
+</p>
 
-[![Verify example](https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<h1 align="center">Scoped Support MCP</h1>
 
-**Expose a small support API through two read-only MCP tools, with tested tenant and data boundaries.**
+<p align="center">
+  <strong>Expose a small support API through two read-only MCP tools, with tested tenant and data boundaries.</strong>
+</p>
 
-A support assistant needs ticket status without receiving customer email or another organization's records. This example makes the allowed operations explicit and demonstrates successful reads, denied reads and upstream failures.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-E11D48?style=flat-square" alt="License: MIT" /></a>
+  <a href="https://github.com/JhinxDev/scoped-support-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/JhinxDev/scoped-support-mcp?style=flat-square&color=A855F7" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/Node.js-24%2B-38BDF8?style=flat-square" alt="Node.js 24 or newer" />
+  <img src="https://img.shields.io/badge/MCP-stdio-7C3AED?style=flat-square" alt="MCP stdio" />
+  <a href="https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml"><img src="https://github.com/JhinxDev/scoped-support-mcp/actions/workflows/ci.yml/badge.svg" alt="Verify example" /></a>
+</p>
 
-Uses synthetic local fixtures with no external accounts, paid APIs, or real customer data at runtime.
+<p align="center">
+  <a href="#run-it">Run It</a> ·
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#explore-the-implementation">Code Tour</a> ·
+  <a href="#scope">Scope</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+**Scoped Support MCP** is an example MCP server for a support assistant that needs ticket status without receiving customer email or another organization's records. It makes the allowed operations explicit and demonstrates successful reads, denied reads and upstream failures. It uses synthetic local fixtures, with no external accounts, paid APIs or real customer data at runtime. Built by a solo developer; report edge cases or bugs on [GitHub Issues](https://github.com/JhinxDev/scoped-support-mcp/issues).
 
 ## Run it
 

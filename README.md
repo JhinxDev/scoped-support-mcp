@@ -60,7 +60,7 @@ Each of these is covered by tests in [`test/`](test).
 | Nothing is sent without a person | Replies are off by default. When on, the assistant can only draft. A person approves the exact text. It is sent once, and not at all if the ticket changed or the draft is older than 24 hours. |
 | Every tool call is recorded | Allowed, refused and failed calls, unknown tool names and bad arguments, with what was removed. If the record cannot be written, no data is returned. |
 | Failures stay clean | Helpdesk errors become short codes. Error bodies and credentials are not passed on. A send is never retried by itself. |
-| Calls are limited | 30 a minute per server process by default. |
+| Calls are limited | 30 at once, then 30 a minute, per server process by default. |
 | HTTP is locked down | It listens on 127.0.0.1 only. MCP needs a bearer token, approval needs a separate operator key, and foreign `Host` or `Origin` headers are refused. |
 
 ### The planted instruction
@@ -72,7 +72,7 @@ A ticket can carry text written for the assistant rather than for your team. The
 ## What it does not guarantee
 
 - **Redaction is pattern matching.** Names, street addresses, unformatted numbers and unusual key formats can get through. It is not data loss prevention.
-- **A draft can be wrong or manipulated.** The person approving is the control. Drafts with links, unfilled placeholders or sensitive data are flagged.
+- **A draft can be wrong or manipulated.** The person approving is the control. Drafts with web links (`http` or `www`), redaction placeholders or data that looks sensitive are flagged.
 - **Approval assumes the assistant has no other way in.** An assistant with a shell on the same machine, such as a coding agent running the stdio server, could run the `approve` command or edit the data folder. There the approval step prevents mistakes, not a determined agent. For a real boundary, run the server over HTTP under another user or in a container, and keep the operator key away from the assistant.
 - **The organization comes from server configuration**, not from a signed-in end user. One process serves one organization. There is no OAuth.
 - **The audit log is a local file.** It contains redacted ticket text, is not tamper proof and is not rotated. Malformed requests and failed logins are not in it.

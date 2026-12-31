@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#110e17">
+  <title>Scoped Support: activity and approvals</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-allowed" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></symbol>
+    <symbol id="i-redacted" viewBox="0 0 16 16"><path d="M2.5 5h6M11.5 5h2M2.5 8h2M7.5 8h6M2.5 11h5M10.5 11h3"/></symbol>
+    <symbol id="i-blocked" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="m4.2 4.2 7.6 7.6"/></symbol>
+    <symbol id="i-error" viewBox="0 0 16 16"><path d="M8 2.5 14.5 13.5h-13zM8 7v2.8M8 11.6v.1"/></symbol>
+    <symbol id="i-draft" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13.5c.4-2.6 2.2-4 4.5-4s4.1 1.4 4.5 4"/></symbol>
+  </svg>
+
+  <div class="shell" id="shell" hidden>
+    <a class="skip" href="#log-heading">Skip to activity</a>
+    <header class="top">
+      <div class="brand">
+        <img src="/logo.svg" width="30" height="30" alt="">
+        <h1>Scoped Support</h1>
+      </div>
+      <p class="org"><span id="org-name"></span> <span class="quiet" id="org-id"></span></p>
+      <ul class="facts">
+        <li id="writes"></li>
+        <li id="source"></li>
+        <li class="live" id="live" role="status">Connecting</li>
+      </ul>
+    </header>
+
+    <div class="filters" role="group" aria-label="Show in the activity list" id="filters"></div>
+
+    <main>
+      <section class="log" aria-labelledby="log-heading">
+        <h2 id="log-heading" tabindex="-1">Tool calls</h2>
+        <ul id="entries"></ul>
+        <p class="empty" id="log-empty" hidden></p>
+      </section>
+
+      <section class="detail" id="detail-column" aria-label="Selected call">
+        <div id="detail"></div>
+      </section>
+
+      <section class="queue" aria-labelledby="queue-heading">
+        <h2 id="queue-heading" tabindex="-1">Waiting for you</h2>
+        <p class="notice" id="queue-notice" role="status"></p>
+        <div id="pending"></div>
+        <div id="decided"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="gate" id="gate" hidden>
+    <form id="key-form">
+      <img src="/logo.svg" width="48" height="48" alt="">
+      <h1>Operator key</h1>
+      <p>Open the dashboard link printed by the server, or enter your <code>SUPPORT_OPERATOR_KEY</code>.</p>
+      <label for="key">Key</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <button class="primary" type="submit">Open dashboard</button>
+      <p class="failure" role="alert" id="key-error"></p>
+    </form>
+  </div>
+
+  <noscript><p class="gate">This dashboard needs JavaScript.</p></noscript>
+</body>
+</html>

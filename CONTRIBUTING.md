@@ -1,7 +1,7 @@
 # Working on the example
 
-Use Node.js 24 or newer. Run npm ci --ignore-scripts, npm run check, npm test and npm run demo before proposing a change.
+Use Node.js 24 or newer. Before proposing a change, run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run demo -- --once`.
 
-Keep fixtures fictional, tool scope narrow and examples runnable. When changing a boundary, add a test that demonstrates the attempted bypass or failure. Update README and SECURITY.md when behavior changes. Do not add secrets, production customer data or generated node_modules to commits.
+Keep the data invented, the tool scope narrow and the examples runnable. When you change a boundary, add a test that tries to get past it. Update the README and SECURITY.md when behaviour changes. Do not commit secrets, customer data, `.support-data` or `node_modules`.
 
-MIT licensed. Please open an issue to discuss a proposed change before submitting a pull request.
+MIT licensed. Please open an issue to discuss a change before sending a pull request.

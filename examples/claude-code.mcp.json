@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "support": {
+      "command": "node",
+      "args": ["/absolute/path/to/scoped-support-mcp/src/cli.mjs", "stdio"],
+      "env": {
+        "SUPPORT_TENANT": "org_harbor",
+        "SUPPORT_WRITES": "approval"
+      }
+    }
+  }
+}
